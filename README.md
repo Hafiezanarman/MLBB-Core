@@ -1,8 +1,8 @@
-# MLLBB Core
+# MLBB Core
 
 Magisk / KernelSU / APatch module untuk tuning Mobile Legends: Bang Bang secara real-time. Target tunggal: `com.mobile.legends`.
 
-Author: **CJ7** · Versi: **v1.0.0**
+Author: **CJ7** · Versi: **v1.0.1**
 
 > Module ini bukan cheat. Tidak ada aim assist, map hack, skin unlock, atau modifikasi memori game. Yang diatur hanya frekuensi CPU, buffer jaringan, power save Wi-Fi, dan prioritas proses.
 
@@ -33,7 +33,7 @@ Author: **CJ7** · Versi: **v1.0.0**
 
 ## Instalasi
 
-1. Flash `MLLBB-Core-v1.0.0.zip` lewat Magisk / KernelSU / APatch.
+1. Flash `MLBB-Core-v1.0.1.zip` lewat Magisk / KernelSU / APatch.
 2. Reboot.
 3. Buka WebUI, aktifkan module yang diinginkan.
 4. Buka Mobile Legends. Daemon akan mendeteksi game dan menerapkan boost.
@@ -60,7 +60,7 @@ Tab:
 
 ## Konfigurasi
 
-File: `/data/adb/MLLBB-Core/config.conf` (root, mode `0600`).
+File: `/data/adb/MLBB-Core/config.conf` (root, mode `0600`).
 
 | Key | Nilai | Default | Keterangan |
 |---|---|---|---|
@@ -83,18 +83,18 @@ Edit lewat WebUI lebih aman karena nilai divalidasi. Kalau mengedit manual, pert
 ## CLI
 
 ```sh
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh status"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh get"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh set INTENSITY beast"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh start"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh stop"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh watchdog-start"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh watchdog-status"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh watchdog-stop"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh restart"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh apply"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh restore"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh log 120"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh status"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh get"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh set INTENSITY beast"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh start"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh stop"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh watchdog-start"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh watchdog-status"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh watchdog-stop"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh restart"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh apply"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh restore"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh log 120"
 ```
 
 Command `apply` dan `restore` berguna untuk debugging. Saat daemon aktif, daemon akan mengevaluasi ulang pada loop berikutnya.
@@ -111,7 +111,7 @@ Di Magisk, `action.sh` dipakai sebagai tombol **Action** pada kartu module: tanp
 4. Saat game aktif pertama kali, daemon menerapkan boost sesuai konfigurasi dan menutup aplikasi background (`am kill-all`) bila `KILL_BG_ON_GAME=1`.
 5. Saat game keluar dari foreground, daemon memulihkan semua nilai dari backup.
 6. Perubahan konfigurasi saat game aktif memicu restore + apply ulang.
-7. Status ditulis ke `/data/adb/MLLBB-Core/status.conf` hanya saat berubah atau tiap 10 detik untuk mengurangi write ke flash.
+7. Status ditulis ke `/data/adb/MLBB-Core/status.conf` hanya saat berubah atau tiap 10 detik untuk mengurangi write ke flash.
 
 Tidak semua kernel punya node yang sama. Module hanya menulis ke node yang ada, bisa ditulis, dan berhasil dibackup. Node yang tidak tersedia dilewati tanpa error.
 
@@ -139,11 +139,11 @@ Flag `ZYGISK_ASSIST` dibaca lewat companion process Zygisk (konteks root module)
 ## Testing
 
 ```sh
-cd MLLBB-Core
+cd MLBB-Core
 sh tests/run_tests.sh
 ```
 
-Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `/data` (via `MLLBB_SYSFS`, `MLLBB_PROC`, `MLLBB_DATA_DIR`). Tidak ada node kernel atau data perangkat asli yang disentuh. Test mencakup parsing config, backup/restore, deteksi MLBB, boost/restore, dan perintah `ctl.sh`.
+Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `/data` (via `MLBB_SYSFS`, `MLBB_PROC`, `MLBB_DATA_DIR`). Tidak ada node kernel atau data perangkat asli yang disentuh. Test mencakup parsing config, backup/restore, deteksi MLBB, boost/restore, dan perintah `ctl.sh`.
 
 ---
 
@@ -153,7 +153,7 @@ Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `
 sh tools/build_zip.sh
 ```
 
-Menghasilkan `MLLBB-Core-v1.0.0.zip` di root project.
+Menghasilkan `MLBB-Core-v1.0.1.zip` di root project.
 
 ## Update
 
@@ -162,7 +162,7 @@ Repo: <https://github.com/Hafiezanarman/MLBB-Core>
 `module.prop` berisi `updateJson` yang menunjuk ke `update.json` di branch `main`. Magisk / KernelSU / APatch membaca file itu untuk mengecek versi baru.
 
 - `version` dan `versionCode` di `update.json` harus sama dengan `module.prop`.
-- `zipUrl` menunjuk ke release asset `MLLBB-Core-v1.0.0.zip`.
+- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.1.zip`.
 - Rilis baru: naikkan versi di kedua file, build ZIP, lalu upload ke GitHub Releases dengan nama asset yang sama.
 
 ## Troubleshooting
@@ -170,9 +170,9 @@ Repo: <https://github.com/Hafiezanarman/MLBB-Core>
 **Daemon tidak jalan**
 
 ```sh
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh start"
-su -c "sh /data/adb/modules/MLLBB-Core/scripts/ctl.sh status"
-su -c "tail -n 100 /data/adb/MLLBB-Core/daemon.log"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh start"
+su -c "sh /data/adb/modules/MLBB-Core/scripts/ctl.sh status"
+su -c "tail -n 100 /data/adb/MLBB-Core/daemon.log"
 ```
 
 Aktifkan `LOGGING=1` dulu bila log kosong.
@@ -203,7 +203,7 @@ Gunakan `INTENSITY=eco` atau matikan salah satu module. Boost CPU menaikkan kons
 Dari recovery / safe mode:
 
 ```sh
-touch /data/adb/modules/MLLBB-Core/disable
+touch /data/adb/modules/MLBB-Core/disable
 ```
 
 Atau hapus folder module. `uninstall.sh` akan memulihkan tunable yang masih tersisa.
@@ -217,9 +217,10 @@ Risiko root dan modifikasi sistem. Module ini tidak menyembunyikan root dan tida
 ## Struktur project
 
 ```
-MLLBB-Core/
+MLBB-Core/
 ├── module.prop
 ├── update.json
+├── CHANGELOG.md
 ├── customize.sh
 ├── post-fs-data.sh
 ├── service.sh
