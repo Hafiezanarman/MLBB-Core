@@ -7,6 +7,17 @@ versi mengikuti [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-21
+
+### Added
+
+- Governor Boost: governor CPU/GPU ke `performance` saat game, restore otomatis.
+- Refresh Boost: peak refresh rate maksimum saat game.
+- Thermal Guard: tahan boost di atas `THERMAL_LIMIT_C` (default 45°C),
+  lanjut setelah suhu turun 3°C. Suhu tampil di WebUI.
+- Bypass Charging dan DND saat game (opt-in).
+- Fitur terinspirasi dari AZenith (Apache-2.0); implementasi shell sendiri.
+
 ## [1.0.1] - 2026-12-21
 
 ### Added

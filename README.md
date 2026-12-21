@@ -2,7 +2,7 @@
 
 Magisk / KernelSU / APatch module untuk tuning Mobile Legends: Bang Bang secara real-time. Target tunggal: `com.mobile.legends`.
 
-Author: **CJ7** · Versi: **v1.0.1**
+Author: **CJ7** · Versi: **v1.0.2**
 
 > Module ini bukan cheat. Tidak ada aim assist, map hack, skin unlock, atau modifikasi memori game. Yang diatur hanya frekuensi CPU, buffer jaringan, power save Wi-Fi, dan prioritas proses.
 
@@ -17,6 +17,11 @@ Author: **CJ7** · Versi: **v1.0.1**
 - **Daemon real-time**: loop ringan dengan interval yang bisa diatur (default 2 detik).
 - **System daemon**: supervisor watchdog menjaga daemon tetap hidup dan me-restart otomatis bila mati. Bisa dikontrol dari WebUI atau CLI.
 - **Auto Kill Background**: saat game pertama kali dibuka, aplikasi background/cached ditutup dengan `am kill-all` agar RAM lega. Foreground service (musik, navigasi, download) dan MLBB tidak disentuh.
+- **Governor Boost**: governor CPU/GPU ke `performance` saat game bila kernel menyediakannya, dipulihkan setelah keluar.
+- **Refresh Boost**: `peak_refresh_rate` ke mode tertinggi perangkat saat game.
+- **Thermal Guard**: memantau thermal zones; boost ditahan di atas `THERMAL_LIMIT_C` (default 45°C) dan lanjut setelah suhu turun 3°C.
+- **Bypass Charging** (opt-in): menghentikan pengisian saat game lewat node kernel yang tersedia.
+- **DND saat Game** (opt-in): mode prioritas selama game; hasil tergantung ROM.
 - **WebUI**: dark AMOLED, liquid glass, gaya iOS. Toggle, status, log, kontrol daemon, status app MLBB (terpasang/berjalan/versi), dan tombol buka game.
 - **Zygisk assist (opsional)**: memberi prioritas proses MLBB pada tahap `preAppSpecialize`. Binary `zygisk.so` sudah disertakan untuk 4 ABI.
 - **Aman dibatalkan**: nilai kernel asli dibackup dan dipulihkan. Backup terikat ke `boot_id`, jadi tidak ada restore nilai basi setelah reboot.
@@ -33,7 +38,7 @@ Author: **CJ7** · Versi: **v1.0.1**
 
 ## Instalasi
 
-1. Flash `MLBB-Core-v1.0.1.zip` lewat Magisk / KernelSU / APatch.
+1. Flash `MLBB-Core-v1.0.2.zip` lewat Magisk / KernelSU / APatch.
 2. Reboot.
 3. Buka WebUI, aktifkan module yang diinginkan.
 4. Buka Mobile Legends. Daemon akan mendeteksi game dan menerapkan boost.
@@ -72,6 +77,12 @@ File: `/data/adb/MLBB-Core/config.conf` (root, mode `0600`).
 | `WATCHDOG_ENABLED` | `0` / `1` | `1` | Supervisor restart daemon otomatis |
 | `WATCHDOG_INTERVAL` | `10`–`300` | `30` | Interval cek watchdog (detik) |
 | `KILL_BG_ON_GAME` | `0` / `1` | `1` | Tutup app background saat game dibuka |
+| `GOV_BOOST` | `0` / `1` | `1` | Governor CPU/GPU ke performance saat game |
+| `REFRESH_BOOST` | `0` / `1` | `1` | Peak refresh rate maksimum saat game |
+| `THERMAL_GUARD` | `0` / `1` | `1` | Tahan boost saat suhu tinggi |
+| `THERMAL_LIMIT_C` | `35`–`60` | `45` | Ambang thermal guard (°C) |
+| `BYPASS_CHARGING` | `0` / `1` | `0` | Stop pengisian saat game (opt-in) |
+| `DND_ON_GAME` | `0` / `1` | `0` | DND saat game (opt-in) |
 | `LOGGING` | `0` / `1` | `0` | Simpan log daemon |
 | `INTENSITY` | `eco` / `balanced` / `beast` | `balanced` | CPU floor 30% / 50% / 75% dari max; uClamp floor 128 / 256 / 512 |
 | `POLL_INTERVAL` | `1`–`30` | `2` | Interval deteksi dalam detik |
@@ -108,7 +119,7 @@ Di Magisk, `action.sh` dipakai sebagai tombol **Action** pada kartu module: tanp
 1. `post-fs-data.sh` menyiapkan direktori runtime dan permission.
 2. `service.sh` menunggu `sys.boot_completed`, lalu menjalankan `ctl.sh start`: daemon real-time plus supervisor watchdog.
 3. Daemon mengecek apakah `com.mobile.legends` berjalan dan berada di foreground (cgroup `top-app`, lalu fallback ke `dumpsys`).
-4. Saat game aktif pertama kali, daemon menerapkan boost sesuai konfigurasi dan menutup aplikasi background (`am kill-all`) bila `KILL_BG_ON_GAME=1`.
+4. Saat game aktif pertama kali, daemon menerapkan boost sesuai konfigurasi dan menutup aplikasi background (`am kill-all`) bila `KILL_BG_ON_GAME=1`. Boost mencakup frekuensi/uClamp, governor CPU/GPU, refresh rate, serta opsi bypass charging dan DND.
 5. Saat game keluar dari foreground, daemon memulihkan semua nilai dari backup.
 6. Perubahan konfigurasi saat game aktif memicu restore + apply ulang.
 7. Status ditulis ke `/data/adb/MLBB-Core/status.conf` hanya saat berubah atau tiap 10 detik untuk mengurangi write ke flash.
@@ -153,7 +164,7 @@ Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `
 sh tools/build_zip.sh
 ```
 
-Menghasilkan `MLBB-Core-v1.0.1.zip` di root project.
+Menghasilkan `MLBB-Core-v1.0.2.zip` di root project.
 
 ## Update
 
@@ -162,7 +173,7 @@ Repo: <https://github.com/Hafiezanarman/MLBB-Core>
 `module.prop` berisi `updateJson` yang menunjuk ke `update.json` di branch `main`. Magisk / KernelSU / APatch membaca file itu untuk mengecek versi baru.
 
 - `version` dan `versionCode` di `update.json` harus sama dengan `module.prop`.
-- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.1.zip`.
+- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.2.zip`.
 - Rilis baru: naikkan versi di kedua file, build ZIP, lalu upload ke GitHub Releases dengan nama asset yang sama.
 
 ## Troubleshooting
@@ -253,6 +264,10 @@ MLBB-Core/
 ```
 
 ---
+
+## Kredit
+
+Beberapa ide fitur (governor profile, thermal guard, bypass charging, refresh rate) terinspirasi dari [AZenith](https://github.com/Liliya2727/AZenith) (Apache-2.0) oleh [@Zexshia](https://github.com/Liliya2727). Implementasi di module ini ditulis ulang dalam shell, bukan salinan kode.
 
 ## Disclaimer
 
