@@ -1,11 +1,12 @@
 # Changelog
 
-Semua perubahan penting pada module ini didokumentasikan di sini.
+## [1.0.3] - 2026-12-21
 
-Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-versi mengikuti [Semantic Versioning](https://semver.org/).
+### Added
 
-## [Unreleased]
+- Ikon resmi MLBB di kartu target dan sheet Details MLBB
+  (versi, SDK, ukuran APK, proses, UID, data dir, waktu install/update).
+- `scripts/appinfo.sh` untuk membaca detail aplikasi target.
 
 ## [1.0.2] - 2026-12-21
 
@@ -16,7 +17,6 @@ versi mengikuti [Semantic Versioning](https://semver.org/).
 - Thermal Guard: tahan boost di atas `THERMAL_LIMIT_C` (default 45°C),
   lanjut setelah suhu turun 3°C. Suhu tampil di WebUI.
 - Bypass Charging dan DND saat game (opt-in).
-- Fitur terinspirasi dari AZenith (Apache-2.0); implementasi shell sendiri.
 
 ## [1.0.1] - 2026-12-21
 

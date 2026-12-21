@@ -2,7 +2,7 @@
 
 Magisk / KernelSU / APatch module untuk tuning Mobile Legends: Bang Bang secara real-time. Target tunggal: `com.mobile.legends`.
 
-Author: **CJ7** · Versi: **v1.0.2**
+Author: **CJ7** · Versi: **v1.0.3**
 
 > Module ini bukan cheat. Tidak ada aim assist, map hack, skin unlock, atau modifikasi memori game. Yang diatur hanya frekuensi CPU, buffer jaringan, power save Wi-Fi, dan prioritas proses.
 
@@ -23,6 +23,7 @@ Author: **CJ7** · Versi: **v1.0.2**
 - **Bypass Charging** (opt-in): menghentikan pengisian saat game lewat node kernel yang tersedia.
 - **DND saat Game** (opt-in): mode prioritas selama game; hasil tergantung ROM.
 - **WebUI**: dark AMOLED, liquid glass, gaya iOS. Toggle, status, log, kontrol daemon, status app MLBB (terpasang/berjalan/versi), dan tombol buka game.
+- **Details MLBB**: sheet berisi versi, SDK, ukuran APK, proses berjalan, UID, data dir, waktu install/update, dan tombol buka game. Kartu target memakai ikon resmi MLBB.
 - **Zygisk assist (opsional)**: memberi prioritas proses MLBB pada tahap `preAppSpecialize`. Binary `zygisk.so` sudah disertakan untuk 4 ABI.
 - **Aman dibatalkan**: nilai kernel asli dibackup dan dipulihkan. Backup terikat ke `boot_id`, jadi tidak ada restore nilai basi setelah reboot.
 
@@ -38,7 +39,7 @@ Author: **CJ7** · Versi: **v1.0.2**
 
 ## Instalasi
 
-1. Flash `MLBB-Core-v1.0.2.zip` lewat Magisk / KernelSU / APatch.
+1. Flash `MLBB-Core-v1.0.3.zip` lewat Magisk / KernelSU / APatch.
 2. Reboot.
 3. Buka WebUI, aktifkan module yang diinginkan.
 4. Buka Mobile Legends. Daemon akan mendeteksi game dan menerapkan boost.
@@ -164,7 +165,7 @@ Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `
 sh tools/build_zip.sh
 ```
 
-Menghasilkan `MLBB-Core-v1.0.2.zip` di root project.
+Menghasilkan `MLBB-Core-v1.0.3.zip` di root project.
 
 ## Update
 
@@ -173,7 +174,7 @@ Repo: <https://github.com/Hafiezanarman/MLBB-Core>
 `module.prop` berisi `updateJson` yang menunjuk ke `update.json` di branch `main`. Magisk / KernelSU / APatch membaca file itu untuk mengecek versi baru.
 
 - `version` dan `versionCode` di `update.json` harus sama dengan `module.prop`.
-- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.2.zip`.
+- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.3.zip`.
 - Rilis baru: naikkan versi di kedua file, build ZIP, lalu upload ke GitHub Releases dengan nama asset yang sama.
 
 ## Troubleshooting
@@ -241,12 +242,14 @@ MLBB-Core/
 │   ├── update-binary
 │   └── updater-script
 ├── scripts/
+│   ├── appinfo.sh
 │   ├── common.sh
 │   ├── ctl.sh
 │   ├── daemon.sh
 │   └── watchdog.sh
 ├── webroot/
 │   ├── banner.png
+│   ├── mlbb-icon.png
 │   └── index.html
 ├── zygisk/
 │   ├── arm64-v8a.so
@@ -264,10 +267,6 @@ MLBB-Core/
 ```
 
 ---
-
-## Kredit
-
-Beberapa ide fitur (governor profile, thermal guard, bypass charging, refresh rate) terinspirasi dari [AZenith](https://github.com/Liliya2727/AZenith) (Apache-2.0) oleh [@Zexshia](https://github.com/Liliya2727). Implementasi di module ini ditulis ulang dalam shell, bukan salinan kode.
 
 ## Disclaimer
 
