@@ -2,7 +2,7 @@
 
 Magisk / KernelSU / APatch module untuk tuning Mobile Legends: Bang Bang secara real-time. Target tunggal: `com.mobile.legends`.
 
-Author: **CJ7** · Versi: **v1.0.3**
+Author: **CJ7** · Versi: **v1.0.5**
 
 > Module ini bukan cheat. Tidak ada aim assist, map hack, skin unlock, atau modifikasi memori game. Yang diatur hanya frekuensi CPU, buffer jaringan, power save Wi-Fi, dan prioritas proses.
 
@@ -19,6 +19,8 @@ Author: **CJ7** · Versi: **v1.0.3**
 - **Auto Kill Background**: saat game pertama kali dibuka, aplikasi background/cached ditutup dengan `am kill-all` agar RAM lega. Foreground service (musik, navigasi, download) dan MLBB tidak disentuh.
 - **Governor Boost**: governor CPU/GPU ke `performance` saat game bila kernel menyediakannya, dipulihkan setelah keluar.
 - **Refresh Boost**: `peak_refresh_rate` ke mode tertinggi perangkat saat game.
+- **FPSGO Toggle**: mengaktifkan atau menonaktifkan FPSGO MediaTek saat game bila node tersedia; nilai asli dipulihkan setelah keluar.
+- **Game Preload** (opt-in): preload runtime library MLBB lewat Zygisk saat proses game disiapkan; daftar library diatur di `PRELOAD_LIBS`.
 - **Thermal Guard**: memantau thermal zones; boost ditahan di atas `THERMAL_LIMIT_C` (default 45°C) dan lanjut setelah suhu turun 3°C.
 - **Bypass Charging** (opt-in): menghentikan pengisian saat game lewat node kernel yang tersedia.
 - **DND saat Game** (opt-in): mode prioritas selama game; hasil tergantung ROM.
@@ -39,7 +41,7 @@ Author: **CJ7** · Versi: **v1.0.3**
 
 ## Instalasi
 
-1. Flash `MLBB-Core-v1.0.3.zip` lewat Magisk / KernelSU / APatch.
+1. Flash `MLBB-Core-v1.0.5.zip` lewat Magisk / KernelSU / APatch.
 2. Reboot.
 3. Buka WebUI, aktifkan module yang diinginkan.
 4. Buka Mobile Legends. Daemon akan mendeteksi game dan menerapkan boost.
@@ -74,12 +76,15 @@ File: `/data/adb/MLBB-Core/config.conf` (root, mode `0600`).
 | `NET_BOOST` | `0` / `1` | `1` | TCP tuning + Wi-Fi power save off |
 | `UI_SMOOTH` | `0` / `1` | `1` | Prioritas proses game |
 | `ZYGISK_ASSIST` | `0` / `1` | `1` | Prioritas via Zygisk |
+| `GAME_PRELOAD` | `0` / `1` | `0` | Preload runtime library via Zygisk (opt-in) |
+| `PRELOAD_LIBS` | daftar | `libc++_shared.so` | Library dipisah koma; nama dicari di lib dir MLBB, atau path absolut |
 | `DAEMON_ENABLED` | `0` / `1` | `1` | Daemon memantau dan menerapkan boost |
 | `WATCHDOG_ENABLED` | `0` / `1` | `1` | Supervisor restart daemon otomatis |
 | `WATCHDOG_INTERVAL` | `10`–`300` | `30` | Interval cek watchdog (detik) |
 | `KILL_BG_ON_GAME` | `0` / `1` | `1` | Tutup app background saat game dibuka |
 | `GOV_BOOST` | `0` / `1` | `1` | Governor CPU/GPU ke performance saat game |
 | `REFRESH_BOOST` | `0` / `1` | `1` | Peak refresh rate maksimum saat game |
+| `FPSGO_ENABLE` | `0` / `1` | `1` | FPSGO MediaTek aktif/nonaktif saat game (bila node tersedia) |
 | `THERMAL_GUARD` | `0` / `1` | `1` | Tahan boost saat suhu tinggi |
 | `THERMAL_LIMIT_C` | `35`–`60` | `45` | Ambang thermal guard (°C) |
 | `BYPASS_CHARGING` | `0` / `1` | `0` | Stop pengisian saat game (opt-in) |
@@ -115,6 +120,23 @@ Di Magisk, `action.sh` dipakai sebagai tombol **Action** pada kartu module: tanp
 
 ---
 
+## Linux controller (ADB)
+
+`tools/mlbbctl` mengontrol module dari Linux host lewat ADB tanpa membuka WebUI.
+
+```sh
+chmod +x tools/mlbbctl
+./tools/mlbbctl -s <serial> status
+./tools/mlbbctl set FPSGO_ENABLE 0
+./tools/mlbbctl toggle ZYGISK_ASSIST
+./tools/mlbbctl start
+./tools/mlbbctl log 120
+```
+
+Butuh `adb`, device terhubung, dan root (`su`) di device. Tanpa argumen, controller membuka menu interaktif. `./tools/mlbbctl help` menampilkan daftar lengkap. Nilai key divalidasi di host sebelum dikirim. Serial bisa lewat `-s`, `ADB_SERIAL`, dan path module lewat `MLBB_MODDIR`.
+
+---
+
 ## Cara kerja
 
 1. `post-fs-data.sh` menyiapkan direktori runtime dan permission.
@@ -144,7 +166,9 @@ Build script memakai `clang++` host dengan `--target` Android, sysroot NDK, dan 
 
 Zygisk harus aktif di Magisk. Pada beberapa game dengan anti-cheat, Zygisk atau root dapat terdeteksi. Uji di akun sekunder dan pahami risikonya.
 
-Flag `ZYGISK_ASSIST` dibaca lewat companion process Zygisk (konteks root module), bukan langsung dari proses aplikasi, supaya tetap patuh SELinux. Jika companion tidak tersedia, assist tetap aktif dengan prioritas default.
+Flag `ZYGISK_ASSIST` dan `GAME_PRELOAD` dibaca lewat companion process Zygisk (konteks root module), bukan langsung dari proses aplikasi, supaya tetap patuh SELinux. Jika companion tidak tersedia, assist tetap aktif dengan prioritas default, dan preload dilewati.
+
+Saat `GAME_PRELOAD=1`, companion mencari setiap library di `PRELOAD_LIBS` pada direktori `lib/<abi>` MLBB (atau memakai path absolut), lalu proses game melakukan `dlopen(RTLD_LAZY)` setelah spesialisasi. Fitur ini opt-in karena library dengan konstruktor atau dependensi runtime yang belum siap bisa membuat game crash. Isi daftar hanya dengan library yang sudah terbukti aman untuk perangkat dan versi game tersebut.
 
 ---
 
@@ -165,7 +189,7 @@ Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `
 sh tools/build_zip.sh
 ```
 
-Menghasilkan `MLBB-Core-v1.0.3.zip` di root project.
+Menghasilkan `MLBB-Core-v1.0.5.zip` di root project.
 
 ## Update
 
@@ -174,7 +198,7 @@ Repo: <https://github.com/Hafiezanarman/MLBB-Core>
 `module.prop` berisi `updateJson` yang menunjuk ke `update.json` di branch `main`. Magisk / KernelSU / APatch membaca file itu untuk mengecek versi baru.
 
 - `version` dan `versionCode` di `update.json` harus sama dengan `module.prop`.
-- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.3.zip`.
+- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.5.zip`.
 - Rilis baru: naikkan versi di kedua file, build ZIP, lalu upload ke GitHub Releases dengan nama asset yang sama.
 
 ## Troubleshooting

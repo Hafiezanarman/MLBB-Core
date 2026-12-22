@@ -1,61 +1,14 @@
 # Changelog
 
-## [1.0.3] - 2026-12-21
+## [1.0.5] - 2026-12-22
 
 ### Added
 
-- Ikon resmi MLBB di kartu target dan sheet Details MLBB
-  (versi, SDK, ukuran APK, proses, UID, data dir, waktu install/update).
-- `scripts/appinfo.sh` untuk membaca detail aplikasi target.
-
-## [1.0.2] - 2026-12-21
-
-### Added
-
-- Governor Boost: governor CPU/GPU ke `performance` saat game, restore otomatis.
-- Refresh Boost: peak refresh rate maksimum saat game.
-- Thermal Guard: tahan boost di atas `THERMAL_LIMIT_C` (default 45°C),
-  lanjut setelah suhu turun 3°C. Suhu tampil di WebUI.
-- Bypass Charging dan DND saat game (opt-in).
-
-## [1.0.1] - 2026-12-21
-
-### Added
-
-- System daemon supervisor (`watchdog.sh`): restart daemon otomatis bila mati,
-  single-instance, kontrol `watchdog-start` / `watchdog-stop` / `watchdog-status`.
-- Auto Kill Background: `am kill-all` saat MLBB pertama kali dibuka
-  (`KILL_BG_ON_GAME`, default aktif). Foreground service dan game tidak disentuh.
-- Kartu app MLBB di WebUI: status terpasang/berjalan/versi dan tombol buka game.
-- Banner AMOLED di WebUI.
-- RGB text "MLBB-Core v1.0.1 by CJ7".
-- `update.json` untuk update lewat Magisk / KernelSU / APatch.
-- `CHANGELOG.md`.
-
-### Changed
-
-- Nama module `MLLBB-Core` → `MLBB-Core` (id, path runtime, WebUI, dokumentasi).
-- Versi `v1.0.1` (`versionCode` 10001).
-
-### Fixed
-
-- Zygisk module gagal dimuat di ZygiskNext: simbol C++ `__cxa_guard_acquire` /
-  `__cxa_guard_release` tidak ter-resolve. Build sekarang memakai
-  `-fno-threadsafe-statics` dan `-Wl,--no-undefined`.
-- `sleep` daemon/watchdog dipindah ke background + `wait`, sehingga stop
-  langsung bereaksi dan tidak menunggu interval.
-- Installer tidak lagi menunggu `sys.boot_completed` tanpa batas.
-
-## [1.0.0] - 2026-12-21
-
-### Added
-
-- Rilis awal.
-- Daemon real-time dengan target tunggal `com.mobile.legends`: boost hanya saat
-  MLBB foreground, restore otomatis saat game keluar.
-- Touch boost, network boost (TCP tuning, BBR bila tersedia, Wi-Fi power save
-  off), dan UI smooth (prioritas proses + uClamp floor).
-- Backup/restore tunable kernel terikat `boot_id`.
-- WebUI dark AMOLED liquid glass gaya iOS.
-- Zygisk assist dengan companion process root.
-- Binary Zygisk untuk `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`.
+- FPSGO Toggle: aktif/nonaktif FPSGO MediaTek saat game lewat WebUI atau CLI
+  (`FPSGO_ENABLE`). Node dideteksi otomatis, nilai asli dipulihkan saat keluar.
+- Baris FPSGO di bagian Extra boost dan indikator `F` pada status ringkas.
+- Linux controller `tools/mlbbctl`: kontrol semua setting lewat ADB, termasuk
+  status, set/toggle key, daemon, watchdog, log, launch, dan shell root.
+- Game Preload (opt-in): companion Zygisk me-resolve `PRELOAD_LIBS` ke direktori
+  native library MLBB, lalu `postAppSpecialize` melakukan `dlopen(RTLD_LAZY)`.
+  Toggle `GAME_PRELOAD` tersedia di WebUI, CLI, dan Linux controller.
