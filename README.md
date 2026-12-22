@@ -2,7 +2,7 @@
 
 Magisk / KernelSU / APatch module untuk tuning Mobile Legends: Bang Bang secara real-time. Target tunggal: `com.mobile.legends`.
 
-Author: **CJ7** · Versi: **v1.0.6**
+Author: **CJ7** · Versi: **v1.0.7**
 
 > Module ini bukan cheat. Tidak ada aim assist, map hack, skin unlock, atau modifikasi memori game. Yang diatur hanya frekuensi CPU, buffer jaringan, power save Wi-Fi, dan prioritas proses.
 
@@ -21,10 +21,12 @@ Author: **CJ7** · Versi: **v1.0.6**
 - **Refresh Boost**: `peak_refresh_rate` ke mode tertinggi perangkat saat game.
 - **FPSGO Toggle**: mengaktifkan atau menonaktifkan FPSGO MediaTek saat game bila node tersedia; nilai asli dipulihkan setelah keluar.
 - **Game Preload** (opt-in): preload runtime library MLBB lewat Zygisk saat proses game disiapkan; daftar library diatur di `PRELOAD_LIBS`.
-- **Thermal Guard**: memantau thermal zones; boost ditahan di atas `THERMAL_LIMIT_C` (default 45°C) dan lanjut setelah suhu turun 3°C.
+- **ANGLE Driver** (opt-in): paksa ANGLE untuk MLBB lewat setting developer per-app saat game; nilai lama dipulihkan setelah keluar.
+- **Thermal Guard**: memantau thermal zones; boost ditahan di atas ambang thermal dan lanjut setelah suhu turun 3°C.
+- **Thermal Profile**: preset Cool 40°C / Balanced 45°C / Performance 50°C, atau Custom memakai `THERMAL_LIMIT_C` (default 45°C).
 - **Bypass Charging** (opt-in): menghentikan pengisian saat game lewat node kernel yang tersedia.
 - **DND saat Game** (opt-in): mode prioritas selama game; hasil tergantung ROM.
-- **WebUI**: dark AMOLED, liquid glass, gaya iOS. Toggle, status, log, kontrol daemon, status app MLBB (terpasang/berjalan/versi), dan tombol buka game.
+- **WebUI**: Bento Graphite, dark, flat surfaces, satu aksen, dan responsive. Toggle, status, log, kontrol daemon, status app MLBB (terpasang/berjalan/versi), dan tombol buka game.
 - **Details MLBB**: sheet berisi versi, SDK, ukuran APK, proses berjalan, UID, data dir, waktu install/update, dan tombol buka game. Kartu target memakai ikon resmi MLBB.
 - **Zygisk assist (opsional)**: memberi prioritas proses MLBB pada tahap `preAppSpecialize`. Binary `zygisk.so` sudah disertakan untuk 4 ABI.
 - **Aman dibatalkan**: nilai kernel asli dibackup dan dipulihkan. Backup terikat ke `boot_id`, jadi tidak ada restore nilai basi setelah reboot.
@@ -41,7 +43,7 @@ Author: **CJ7** · Versi: **v1.0.6**
 
 ## Instalasi
 
-1. Flash `MLBB-Core-v1.0.6.zip` lewat Magisk / KernelSU / APatch.
+1. Flash `MLBB-Core-v1.0.7.zip` lewat Magisk / KernelSU / APatch.
 2. Reboot.
 3. Buka WebUI, aktifkan module yang diinginkan.
 4. Buka Mobile Legends. Daemon akan mendeteksi game dan menerapkan boost.
@@ -78,6 +80,7 @@ File: `/data/adb/MLBB-Core/config.conf` (root, mode `0600`).
 | `ZYGISK_ASSIST` | `0` / `1` | `1` | Prioritas via Zygisk |
 | `GAME_PRELOAD` | `0` / `1` | `0` | Preload runtime library via Zygisk (opt-in) |
 | `PRELOAD_LIBS` | daftar | `libc++_shared.so` | Library dipisah koma; nama dicari di lib dir MLBB, atau path absolut |
+| `ANGLE_DRIVER` | `0` / `1` | `0` | Paksa ANGLE untuk MLBB saat game (opt-in, tergantung ROM) |
 | `DAEMON_ENABLED` | `0` / `1` | `1` | Daemon memantau dan menerapkan boost |
 | `WATCHDOG_ENABLED` | `0` / `1` | `1` | Supervisor restart daemon otomatis |
 | `WATCHDOG_INTERVAL` | `10`–`300` | `30` | Interval cek watchdog (detik) |
@@ -86,7 +89,8 @@ File: `/data/adb/MLBB-Core/config.conf` (root, mode `0600`).
 | `REFRESH_BOOST` | `0` / `1` | `1` | Peak refresh rate maksimum saat game |
 | `FPSGO_ENABLE` | `0` / `1` | `1` | FPSGO MediaTek aktif/nonaktif saat game (bila node tersedia) |
 | `THERMAL_GUARD` | `0` / `1` | `1` | Tahan boost saat suhu tinggi |
-| `THERMAL_LIMIT_C` | `35`–`60` | `45` | Ambang thermal guard (°C) |
+| `THERMAL_PROFILE` | `cool` / `balanced` / `performance` / `custom` | `custom` | Preset ambang thermal; custom memakai `THERMAL_LIMIT_C` |
+| `THERMAL_LIMIT_C` | `35`–`60` | `45` | Ambang thermal untuk profile custom (°C) |
 | `BYPASS_CHARGING` | `0` / `1` | `0` | Stop pengisian saat game (opt-in) |
 | `DND_ON_GAME` | `0` / `1` | `0` | DND saat game (opt-in) |
 | `LOGGING` | `0` / `1` | `0` | Simpan log daemon |
@@ -189,7 +193,7 @@ Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `
 sh tools/build_zip.sh
 ```
 
-Menghasilkan `MLBB-Core-v1.0.6.zip` di root project.
+Menghasilkan `MLBB-Core-v1.0.7.zip` di root project.
 
 ## Update
 
@@ -198,7 +202,7 @@ Repo: <https://github.com/Hafiezanarman/MLBB-Core>
 `module.prop` berisi `updateJson` yang menunjuk ke `update.json` di branch `main`. Magisk / KernelSU / APatch membaca file itu untuk mengecek versi baru.
 
 - `version` dan `versionCode` di `update.json` harus sama dengan `module.prop`.
-- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.6.zip`.
+- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.7.zip`.
 - Rilis baru: naikkan versi di kedua file, build ZIP, lalu upload ke GitHub Releases dengan nama asset yang sama.
 
 ## Troubleshooting
