@@ -2,7 +2,7 @@
 
 Magisk / KernelSU / APatch module untuk tuning Mobile Legends: Bang Bang secara real-time. Target tunggal: `com.mobile.legends`.
 
-Author: **CJ7** · Versi: **v1.0.5**
+Author: **CJ7** · Versi: **v1.0.6**
 
 > Module ini bukan cheat. Tidak ada aim assist, map hack, skin unlock, atau modifikasi memori game. Yang diatur hanya frekuensi CPU, buffer jaringan, power save Wi-Fi, dan prioritas proses.
 
@@ -41,7 +41,7 @@ Author: **CJ7** · Versi: **v1.0.5**
 
 ## Instalasi
 
-1. Flash `MLBB-Core-v1.0.5.zip` lewat Magisk / KernelSU / APatch.
+1. Flash `MLBB-Core-v1.0.6.zip` lewat Magisk / KernelSU / APatch.
 2. Reboot.
 3. Buka WebUI, aktifkan module yang diinginkan.
 4. Buka Mobile Legends. Daemon akan mendeteksi game dan menerapkan boost.
@@ -189,7 +189,7 @@ Test berjalan di host dan membuat sandbox sementara untuk `/sys`, `/proc`, dan `
 sh tools/build_zip.sh
 ```
 
-Menghasilkan `MLBB-Core-v1.0.5.zip` di root project.
+Menghasilkan `MLBB-Core-v1.0.6.zip` di root project.
 
 ## Update
 
@@ -198,7 +198,7 @@ Repo: <https://github.com/Hafiezanarman/MLBB-Core>
 `module.prop` berisi `updateJson` yang menunjuk ke `update.json` di branch `main`. Magisk / KernelSU / APatch membaca file itu untuk mengecek versi baru.
 
 - `version` dan `versionCode` di `update.json` harus sama dengan `module.prop`.
-- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.5.zip`.
+- `zipUrl` menunjuk ke release asset `MLBB-Core-v1.0.6.zip`.
 - Rilis baru: naikkan versi di kedua file, build ZIP, lalu upload ke GitHub Releases dengan nama asset yang sama.
 
 ## Troubleshooting
